@@ -655,6 +655,7 @@ export default function StorePage() {
     tone: 'info' | 'warn' | 'error' | 'success';
     text: string;
     action?: { label: string; run: () => void };
+    installUrl?: string;
   } | null>(null);
 
   const [installingStore, setInstallingStore] = useState(false);
@@ -686,6 +687,7 @@ export default function StorePage() {
       return;
     }
 
+    setFlowNotice(null);
     setInstallingStore(true);
     setInstallMsg(isRtl ? 'جاري فحص الشهادة وتجهيز رابط التثبيت المباشر...' : 'Preparing direct installation...');
     try {
@@ -715,26 +717,29 @@ export default function StorePage() {
       const res = await fetch(url, {
         headers: { Accept: 'application/json', Authorization: `Bearer ${token}` }
       });
-      const data = await res.json();
-      if (data.install_url) {
-        setInstallMsg(isRtl ? 'تم تجهيز الرابط! جاري فتح نافذة التثبيت على جهازك...' : 'Opening install prompt...');
-        safeNavigate(data.install_url, ['itms-services:', 'https:']);
-      } else {
-        safeNavigate(url);
+      const data = await res.json().catch(() => null);
+      if (!res.ok || typeof data?.install_url !== 'string' || !data.install_url.startsWith('itms-services://?')) {
+        const serverMessage = data?.message || data?.error;
+        throw new Error(typeof serverMessage === 'string' ? serverMessage : (isRtl
+          ? 'تعذّر تجهيز رابط التثبيت. أعد المحاولة.'
+          : 'Could not prepare the install link. Try again.'));
       }
+      setFlowNotice({
+        tone: 'success',
+        text: isRtl ? 'رابط التثبيت جاهز. افتحه من Safari على الجهاز المسجّل.' : 'Your install link is ready. Open it in Safari on the enrolled device.',
+        installUrl: data.install_url,
+      });
     } catch (err) {
       setFlowNotice({
         tone: 'error',
-        text: isRtl
-          ? 'تعذّر تجهيز رابط التثبيت — تحقق من اتصالك وأعد المحاولة.'
-          : 'Could not prepare the install link — check your connection and retry.',
+        text: err instanceof Error && err.message !== 'Failed to fetch' ? err.message : (isRtl
+          ? 'تعذّر الاتصال بخادم التوقيع. تحقق من اتصالك وأعد المحاولة.'
+          : 'Could not reach the signing server. Check your connection and retry.'),
         action: { label: isRtl ? 'إعادة المحاولة' : 'Retry', run: () => handleInstallStoreApp() }
       });
     } finally {
-      setTimeout(() => {
-        setInstallingStore(false);
-        setInstallMsg(null);
-      }, 4000);
+      setInstallingStore(false);
+      setInstallMsg(null);
     }
   };
 
@@ -925,6 +930,11 @@ export default function StorePage() {
           >
             <p className="text-[13px] leading-relaxed">{flowNotice.text}</p>
             <div className="flex shrink-0 items-center gap-2">
+              {flowNotice.installUrl && (
+                <a href={flowNotice.installUrl} className="inline-flex min-h-[40px] items-center rounded-xl bg-[#0f766e] px-4 text-xs font-bold text-white">
+                  {isRtl ? 'تثبيت على الجهاز' : 'Install on device'}
+                </a>
+              )}
               {flowNotice.action && (
                 <button
                   type="button"
@@ -1003,7 +1013,7 @@ export default function StorePage() {
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#0f766e] text-white font-bold text-sm shadow-lg hover:bg-[#115e59] transition scale-105 disabled:opacity-60 cursor-pointer"
               >
                 <Download size={16} />
-                <span>{installingStore ? (installMsg || 'جاري تجهيز التثبيت...') : 'تحميل وتثبيت متجر زمام ستور فوراً (OTA)'}</span>
+                <span>{installingStore ? (installMsg || 'جاري تجهيز التثبيت...') : 'تجهيز تثبيت زمام ستور'}</span>
               </button>
               <a
                 href="storeapp://"
@@ -1243,7 +1253,7 @@ export default function StorePage() {
                         className="w-full py-3.5 px-4 rounded-full bg-[#10b981] text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-[#059669] transition shadow-md disabled:opacity-60 cursor-pointer"
                       >
                         <Download size={15} />
-                        <span>{installingStore ? (installMsg || 'جاري تجهيز التثبيت...') : 'تحميل المتجر (StoreApp OTA)'}</span>
+                        <span>{installingStore ? (installMsg || 'جاري تجهيز التثبيت...') : 'تجهيز تثبيت المتجر'}</span>
                       </button>
                     ) : isSubActive ? (
                       <button
@@ -1451,7 +1461,7 @@ export default function StorePage() {
                         className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#0f766e] text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-[#115e59] shadow-md transition whitespace-nowrap cursor-pointer"
                       >
                         <Download size={14} />
-                        <span>{installingStore ? (installMsg || 'جاري التثبيت...') : 'تحميل المتجر (OTA)'}</span>
+                        <span>{installingStore ? (installMsg || 'جاري التثبيت...') : 'تجهيز تثبيت المتجر'}</span>
                       </button>
                     ) : (
                       <button
@@ -2309,7 +2319,7 @@ export default function StorePage() {
                     className="w-full py-4 px-6 rounded-full bg-[#0f766e] text-white font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#115e59] transition shadow-lg animate-pulse cursor-pointer"
                   >
                     <Download size={18} />
-                    <span>{installingStore ? (installMsg || 'جاري تجهيز التثبيت...') : 'تحميل وتثبيت متجر زمام ستور فوراً (OTA)'}</span>
+                    <span>{installingStore ? (installMsg || 'جاري تجهيز التثبيت...') : 'تجهيز تثبيت زمام ستور'}</span>
                   </button>
                   <a
                     href="storeapp://"
