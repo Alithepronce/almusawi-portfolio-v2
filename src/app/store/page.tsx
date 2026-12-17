@@ -658,6 +658,10 @@ export default function StorePage() {
     installUrl?: string;
   } | null>(null);
 
+  useEffect(() => {
+    if (flowNotice?.installUrl) document.getElementById('prepared-store-install')?.focus();
+  }, [flowNotice?.installUrl]);
+
   const [installingStore, setInstallingStore] = useState(false);
   const [installMsg, setInstallMsg] = useState<string | null>(null);
 
@@ -931,7 +935,7 @@ export default function StorePage() {
             <p className="text-[13px] leading-relaxed">{flowNotice.text}</p>
             <div className="flex shrink-0 items-center gap-2">
               {flowNotice.installUrl && (
-                <a href={flowNotice.installUrl} className="inline-flex min-h-[40px] items-center rounded-xl bg-[#0f766e] px-4 text-xs font-bold text-white">
+                <a id="prepared-store-install" href={flowNotice.installUrl} className="inline-flex min-h-[40px] items-center rounded-xl bg-[#0f766e] px-4 text-xs font-bold text-white">
                   {isRtl ? 'تثبيت على الجهاز' : 'Install on device'}
                 </a>
               )}
