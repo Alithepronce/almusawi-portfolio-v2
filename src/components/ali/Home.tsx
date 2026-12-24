@@ -95,7 +95,7 @@ export default function Home() {
             <a className="link" href="/cv/">{t.cv}</a>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="face"><img src="/home/ali.webp" width={639} height={596} alt={t.portrait} loading="lazy" /></div>
+          <div className="face"><img src="/home/ali.webp" width={900} height={900} alt={t.portrait} loading="lazy" /></div>
         </div>
       </section>
     </Shell>
