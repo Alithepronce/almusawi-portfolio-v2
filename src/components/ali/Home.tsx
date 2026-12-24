@@ -49,8 +49,8 @@ export default function Home() {
             <div className="letter">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/home/ain.webp" width={2400} height={1500} alt={t.letter} fetchPriority="high" />
-              <canvas width={1600} height={1000} aria-hidden="true" />
             </div>
+            <canvas aria-hidden="true" />
             <div className="wrap">
               <div className="words">
                 <h1>{t.h1.map((l, i) => <span key={l} className={i ? 'bold' : 'thin'}>{l} </span>)}</h1>
