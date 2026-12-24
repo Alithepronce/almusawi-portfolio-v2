@@ -9,4 +9,6 @@
 /cv-ar.pdf  /cv/ 301
 /cv-en.pdf  /cv/ 301
 /work/automation/*  /work/ 301
+/work/automation    /work/ 301
 /work/prompt/*  /work/ 301
+/work/prompt    /work/ 301
