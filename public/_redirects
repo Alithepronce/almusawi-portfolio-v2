@@ -12,3 +12,4 @@
 /work/automation    /work/ 301
 /work/prompt/*  /work/ 301
 /work/prompt    /work/ 301
+/work/t*  /work/ 301
