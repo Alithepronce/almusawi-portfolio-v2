@@ -1,0 +1,114 @@
+/* صفحات المنتجات: فوك ali.css وبألوانه. هنا بس الي ما موجود هناك: حقول، نافذة، خطوات، باقات، ونص قانوني. */
+.ali {
+  & button, & label:has([type="checkbox"]), & summary { cursor: pointer; }
+  & button:disabled { opacity: .55; cursor: default; }
+  & .num { font-variant-numeric: tabular-nums; }
+  & .block > .wrap > p { max-width: 34em; margin-top: 12px; font-size: clamp(19px, 1.6vw, 25px); }
+  & .link.small { font-size: 18px; }
+  & .block .wrap > p + .facts { margin-top: 24px; }
+
+  /* الحقول */
+  & .form { display: grid; gap: 18px; & .btn { justify-self: start; } }
+  & .field {
+    display: grid; gap: 6px; font-size: 17px; font-weight: 700;
+    & small { font-size: 16px; font-weight: 400; }
+    & :is(input, select) { width: 100%; min-height: 56px; padding: 8px 16px; font: inherit; font-size: 19px; font-weight: 500; color: inherit; background: #fffdf8; border: 2px solid var(--ink); border-radius: 0; appearance: none; }
+    & input::placeholder { color: inherit; opacity: .58; }
+    & input[dir="ltr"] { text-align: start; }
+    & :is(input, select):focus-visible { outline-offset: 2px; outline-color: var(--red); }
+  }
+  &[dir="rtl"] .field input[dir="ltr"]:placeholder-shown { text-align: end; }
+  & .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: end; }
+  & .check { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; & input { flex: none; width: 24px; height: 24px; margin-top: 3px; accent-color: var(--ink); } & a { text-decoration: underline; text-underline-offset: 4px; } }
+  & .say { padding: 14px 18px; font-size: 18px; font-weight: 500; background: var(--ink); color: var(--ivory); &.bad { background: #fffdf8; color: inherit; box-shadow: inset 0 0 0 2px var(--red); } }
+
+  & .shut { display: grid; place-items: center; width: 48px; height: 48px; & svg { width: 26px; } }
+
+  /* النافذة */
+  & .sheet {
+    width: min(100% - 24px, 640px); max-height: calc(100dvh - 24px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 0; background: var(--ivory); color: var(--ink);
+    &::backdrop { background: rgba(23, 19, 15, .72); }
+    &[open] { animation: sheet .22s var(--ease); }
+    & > div { position: relative; display: grid; gap: 20px; padding: clamp(22px, 5vw, 44px); }
+    & h2 { padding-inline-end: 52px; font-size: clamp(30px, 5vw, 44px); font-weight: 800; }
+    & .shut { position: absolute; inset-block-start: clamp(14px, 4vw, 34px); inset-inline-end: clamp(12px, 4vw, 34px); }
+    & .link { justify-self: start; }
+  }
+
+  /* نص بجهة وشغلته بالجهة الثانية */
+  & .split .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(32px, 6vw, 112px); align-items: center; padding-top: 40px; & p { max-width: 26em; margin-top: 10px; font-size: clamp(19px, 1.6vw, 25px); } & .say { margin: 0; font-size: 18px; } & [role="status"]:empty { display: none; } }
+  & .picks { border-top: 2px solid var(--line); & a { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 4px 14px; align-items: center; min-height: 60px; padding-block: 8px; border-bottom: 2px solid var(--line); font-size: 19px; } }
+  & .udid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; }
+  & code { display: block; font: 500 16px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; direction: ltr; }
+
+  /* الخطوات */
+  & .steps {
+    margin-top: 20px; border-top: 2px solid var(--line);
+    & li { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.7fr) minmax(200px, auto); align-items: center; gap: 12px 28px; min-height: 104px; padding-block: 18px; border-bottom: 2px solid var(--line); }
+    & h3 { font-size: clamp(26px, 2.6vw, 40px); }
+    & p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; }
+    & code { margin-top: 4px; text-align: end; }
+    & .do { display: grid; justify-items: end; gap: 4px; }
+    & .at { display: grid; place-items: center; width: 56px; height: 56px; font-size: 24px; font-weight: 800; line-height: 1; border: 2px solid var(--ink); & svg { width: 28px; } }
+    & [data-state="done"] .at { background: var(--ink); color: var(--ivory); }
+    & [data-state="active"] .at, & [data-state="blocked"] .at { background: var(--red); border-color: var(--red); }
+  }
+  &[dir="ltr"] .steps code { text-align: start; }
+
+  /* الباقات: شريط أحمر */
+  & .plans {
+    padding-block: 72px; background: var(--red);
+    & h2 { color: var(--ivory); }
+    & .wrap > p { max-width: 30em; margin-top: 12px; font-size: clamp(19px, 1.6vw, 25px); font-weight: 500; }
+    & ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 48px clamp(20px, 2.6vw, 44px); margin-top: 40px; }
+    & li { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 18px; border-top: 2px solid var(--ink); }
+    & h3 { font-size: 24px; }
+    & .price { font-size: clamp(46px, 4.4vw, 74px); font-weight: 800; line-height: 1.1; & small { font-size: 22px; font-weight: 500; } }
+    & li p { font-size: 19px; font-weight: 500; line-height: 1.5; }
+    & li li { flex-direction: row; padding: 0; border: 0; }
+    & .btn { margin-top: auto; background: var(--ink); }
+    & li > :nth-last-child(2) { margin-bottom: 18px; }
+  }
+
+  /* قائمة نقاط قصيرة */
+  & .points { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 112px); margin-top: 24px; & li { padding-block: 22px 26px; border-top: 2px solid var(--line); } & h3 { font-size: clamp(24px, 2.2vw, 34px); } & p { margin-top: 6px; font-size: clamp(18px, 1.5vw, 22px); } }
+
+  /* الإشعار: ثابت جوه، حتى ينشاف من أي مكان بالصفحة */
+  & .notice {
+    position: fixed; z-index: 25; inset: auto 0 0; background: var(--ink); color: var(--ivory);
+    &.error { background: var(--red); color: var(--ink); }
+    & .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 16px calc(16px + env(safe-area-inset-bottom)); }
+    & p { flex: 1 1 300px; max-width: 44em; font-size: 19px; font-weight: 500; line-height: 1.5; }
+    & .acts { gap: 8px 20px; }
+    & .btn { min-height: 52px; font-size: 19px; }
+    &.error .btn { background: var(--ink); }
+  }
+
+  /* نص قانوني */
+  & h1.doc-title { font-size: clamp(38px, 5vw, 80px); }
+  & .doc {
+    padding-bottom: 88px;
+    & section { display: grid; grid-template-columns: 1fr 2fr; gap: 12px clamp(24px, 5vw, 88px); padding-block: 28px; border-top: 2px solid var(--line); }
+    & h2 { font-size: clamp(24px, 2vw, 30px); font-weight: 800; line-height: 1.35; }
+    & section > div { display: grid; gap: 12px; max-width: 40em; grid-column: 2; }
+    & :is(p, li) { font-size: 19px; line-height: 1.75; }
+    & ul { display: grid; gap: 6px; & li { padding-inline-start: 26px; background: linear-gradient(var(--red), var(--red)) 100% .72em / 10px 10px no-repeat; } }
+    & a:not(.link) { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    & .acts { margin-top: 32px; }
+  }
+  &[dir="ltr"] .doc li { background-position-x: 0; }
+
+  @media (hover: hover) {
+    & .plans .btn:hover, & .notice .btn:hover { background: var(--ivory); color: var(--ink); }
+  }
+  @media (max-width: 900px), (max-aspect-ratio: 6/5) {
+    & .steps li { grid-template-columns: 48px minmax(0, 1fr); gap: 6px 18px; & > :is(p, div:not(.at)) { grid-column: 2; } & .at { width: 48px; height: 48px; } & .do { justify-items: start; margin-top: 6px; &:empty { display: none; } } }
+    & .plans { padding-block: 56px; }
+    & :is(.points, .split .wrap) { grid-template-columns: 1fr; }
+    & .split .wrap { padding-top: 24px; }
+    & .doc section { grid-template-columns: 1fr; & > div { grid-column: 1; } }
+  }
+  @media (max-width: 480px) { & .pair { grid-template-columns: 1fr; } & .sheet .btn { width: 100%; } }
+}
+html:has(dialog[open]) { overflow: hidden; }
+@keyframes sheet { from { opacity: 0; transform: translateY(14px); } }

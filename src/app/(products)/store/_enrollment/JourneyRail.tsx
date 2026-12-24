@@ -1,189 +1,85 @@
 'use client';
 
 /**
- * PHASE-12 — «مسار واحد مرئي» (Journey Rail).
- *
- * القاعدة: لا شاشة بلا جواب عن ثلاثة أسئلة — أين أنا؟ ما التالي؟ ماذا أفعل إن تعثّرت؟
- * الحالة كلها من الخادم (`journey` + جلسة التوثيق) — لا اشتقاق محلي.
+ * PHASE-12: «مسار واحد مرئي». لا شاشة بلا جواب عن ثلاثة أسئلة: وين آني؟ شنو التالي؟ وشسوي إذا تعثّرت؟
+ * الحالة كلها من الخادم (`journey` + جلسة التوثيق)، وماكو اشتقاق محلي.
  */
 
-import { motion } from 'framer-motion';
-import { Check, Loader2, ShieldCheck, Smartphone, Ticket, Download, AlertTriangle } from 'lucide-react';
+import { Check } from '@/components/products/ui';
+import type { Lang } from '@/lib/i18n';
+import type { EnrollmentStatus } from './useEnrollment';
 
 export type StageKey = 'account' | 'device' | 'subscription' | 'install';
-type StageState = 'done' | 'active' | 'pending' | 'blocked';
+export type Stage = { key: StageKey; state: 'done' | 'active' | 'pending' | 'blocked'; name: string; hint: string; action: string };
 
-export interface JourneyRailProps {
-  isRtl: boolean;
+const T = {
+  ar: {
+    label: 'خطوات تشغيل المتجر', states: { done: 'تمت', active: 'هاي خطوتك', pending: 'بعدها', blocked: 'توقفت هنا' },
+    names: ['الحساب', 'جهازك', 'الاشتراك', 'التثبيت'],
+    actions: ['افتح حساب', 'اربط جهازي', 'اختار باقة', 'جهّز التثبيت'],
+    account: ['اسمك ورقمك وبريدك، بدون كود.', 'حسابك جاهز.'],
+    device: 'افتح الصفحة من Safari على الآيفون نفسه، ونزّل ملف يقرا رقم جهازك (UDID).', deviceDone: 'جهازك مربوط.', received: 'وصل رقم جهازك، ودنربطه هسة.',
+    downloaded: 'نزل الملف. افتح الإعدادات وكمّل تثبيته.', failed: 'ما كدرنا نربط الجهاز. جرّب مرة ثانية.', expired: 'انتهى وقت الربط. ابدي من جديد.', again: 'حدّث ملف الجهاز',
+    subscription: 'اختار باقة، أو اكتب كود التفعيل.', subscriptionDone: 'اشتراكك شغال.',
+    install: 'ينفتح من تكمل الخطوات الي قبله.', installReady: 'كلشي جاهز. ثبّت المتجر على جهازك.', open: 'افتح المتجر إذا مثبت', busy: 'دنجهّز…', send: 'دز رقم الجهاز بتيليغرام',
+  },
+  en: {
+    label: 'Steps to get the store running', states: { done: 'Done', active: 'Your next step', pending: 'Later', blocked: 'Stopped here' },
+    names: ['Account', 'Your iPhone', 'Subscription', 'Install'],
+    actions: ['Create account', 'Link my iPhone', 'Pick a plan', 'Prepare install'],
+    account: ['Your name, phone and email. No code needed.', 'Your account is ready.'],
+    device: 'Open this page in Safari on the iPhone itself, and download a file that reads its device ID (UDID).', deviceDone: 'Your iPhone is linked.', received: 'We have your device ID and are linking it now.',
+    downloaded: 'The file is downloaded. Open Settings and finish installing it.', failed: 'We could not link this iPhone. Try again.', expired: 'The link expired. Start again.', again: 'Refresh the device file',
+    subscription: 'Pick a plan, or enter your activation code.', subscriptionDone: 'Your subscription is active.',
+    install: 'Opens once the steps before it are done.', installReady: 'Everything is ready. Install the store on your iPhone.', open: 'Open the store if installed', busy: 'Preparing…', send: 'Send the device ID on Telegram',
+  },
+} as const;
+
+export interface Journey {
+  lang: Lang;
   signedIn: boolean;
   deviceEnrolled: boolean;
   subscriptionActive: boolean;
   canInstall: boolean;
-  /** حالة جلسة التوثيق الجارية — تجعل المحطة الثانية حيّة بدل ساكنة */
-  enrollmentStatus?: string;
-  enrollmentUdid?: string | null;
+  /** حالة جلسة التوثيق الجارية: تجعل المحطة الثانية حيّة بدل ساكنة */
+  enrollmentStatus: EnrollmentStatus;
   blockedReason?: string | null;
-  onStageAction?: (stage: StageKey) => void;
 }
 
-const LABELS: Record<StageKey, { ar: string; en: string; icon: typeof Check }> = {
-  account: { ar: 'الحساب', en: 'Account', icon: ShieldCheck },
-  device: { ar: 'توثيق الجهاز', en: 'Device', icon: Smartphone },
-  subscription: { ar: 'الاشتراك', en: 'Subscription', icon: Ticket },
-  install: { ar: 'التثبيت', en: 'Install', icon: Download }
-};
-
-const ACTION_LABELS: Record<StageKey, { ar: string; en: string }> = {
-  account: { ar: 'إنشاء حساب', en: 'Create account' },
-  device: { ar: 'توثيق جهازي', en: 'Enroll device' },
-  subscription: { ar: 'تفعيل الاشتراك', en: 'Activate' },
-  install: { ar: 'تثبيت التطبيق', en: 'Install app' }
-};
-
-export function JourneyRail({
-  isRtl,
-  signedIn,
-  deviceEnrolled,
-  subscriptionActive,
-  canInstall,
-  enrollmentStatus,
-  enrollmentUdid,
-  blockedReason,
-  onStageAction
-}: JourneyRailProps) {
-  const enrollmentInFlight =
-    enrollmentStatus === 'created' ||
-    enrollmentStatus === 'profile_downloaded' ||
-    enrollmentStatus === 'udid_received';
-  const enrollmentFailed = enrollmentStatus === 'bind_failed' || enrollmentStatus === 'expired';
-
-  const stages: { key: StageKey; state: StageState; hint: string }[] = [
-    {
-      key: 'account',
-      state: signedIn ? 'done' : 'active',
-      hint: signedIn
-        ? isRtl ? 'حسابك جاهز' : 'Account ready'
-        : isRtl ? 'أنشئ حسابك للبدء' : 'Create your account'
-    },
-    {
-      key: 'device',
-      state: deviceEnrolled ? 'done' : enrollmentFailed ? 'blocked' : signedIn || enrollmentInFlight ? 'active' : 'pending',
-      hint: deviceEnrolled
-        ? isRtl ? 'معرّف جهازك موثّق ومربوط بشهادة' : 'UDID enrolled and bound'
-        : enrollmentStatus === 'udid_received'
-          ? isRtl ? 'وصل معرّف جهازك — جارٍ الربط' : 'UDID received — binding'
-          : enrollmentStatus === 'profile_downloaded'
-            ? isRtl ? 'أكمل تثبيت الملف من الإعدادات' : 'Finish installing the profile in Settings'
-            : isRtl ? 'ثبّت ملف التوثيق لربط جهازك' : 'Install the profile to bind your device'
-    },
-    {
-      key: 'subscription',
-      state: subscriptionActive ? 'done' : deviceEnrolled ? 'active' : 'pending',
-      hint: subscriptionActive
-        ? isRtl ? 'اشتراكك فعّال' : 'Subscription active'
-        : isRtl ? 'فعّل كود اشتراكك أو اختر باقة' : 'Redeem a code or pick a plan'
-    },
-    {
-      key: 'install',
-      state: canInstall ? 'active' : 'pending',
-      hint: canInstall
-        ? isRtl ? 'جاهز — ثبّت المتجر على جهازك' : 'Ready — install the store'
-        : isRtl ? 'يفتح بعد إكمال الخطوات السابقة' : 'Unlocks after the previous steps'
-    }
+export function journeyStages({ lang, signedIn, deviceEnrolled, subscriptionActive, canInstall, enrollmentStatus: s, blockedReason }: Journey): Stage[] {
+  const t = T[lang];
+  const inFlight = s === 'created' || s === 'profile_downloaded' || s === 'udid_received';
+  const failed = s === 'bind_failed' || s === 'expired';
+  const rows: [StageKey, Stage['state'], string][] = [
+    ['account', signedIn ? 'done' : 'active', t.account[signedIn ? 1 : 0]],
+    ['device', deviceEnrolled ? 'done' : failed ? 'blocked' : signedIn || inFlight ? 'active' : 'pending',
+      deviceEnrolled ? t.deviceDone : s === 'udid_received' ? t.received : s === 'profile_downloaded' ? t.downloaded : s === 'bind_failed' ? t.failed : s === 'expired' ? t.expired : t.device],
+    ['subscription', subscriptionActive ? 'done' : deviceEnrolled ? 'active' : 'pending', subscriptionActive ? t.subscriptionDone : t.subscription],
+    ['install', canInstall ? 'active' : 'pending', canInstall ? t.installReady : blockedReason || t.install],
   ];
+  return rows.map(([key, state, hint], i) => ({ key, state, hint, name: t.names[i], action: t.actions[i] }));
+}
 
+export function JourneyRail({ lang, stages, udid, busy, telegram, onStageAction }: { lang: Lang; stages: Stage[]; udid: string | null; busy: StageKey | null; telegram: string | null; onStageAction: (stage: StageKey) => void }) {
+  const t = T[lang];
   return (
-    <div
-      dir={isRtl ? 'rtl' : 'ltr'}
-      className="mb-8 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
-      aria-label={isRtl ? 'مسار تفعيل حسابك' : 'Activation journey'}
-    >
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="text-sm font-bold tracking-wide text-[#0f766e]">
-          {isRtl ? 'مسارك خطوة بخطوة' : 'Your journey'}
-        </h2>
-        {enrollmentUdid && (
-          <span className="truncate font-mono text-[11px] text-gray-400" title={enrollmentUdid}>
-            {enrollmentUdid}
-          </span>
-        )}
-      </div>
-
-      <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {stages.map((stage, index) => {
-          const Icon = LABELS[stage.key].icon;
-          const isDone = stage.state === 'done';
-          const isActive = stage.state === 'active';
-          const isBlocked = stage.state === 'blocked';
-          const busy = stage.key === 'device' && enrollmentInFlight && !isDone;
-
-          return (
-            <li key={stage.key}>
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-                className={[
-                  'h-full rounded-2xl border p-3 transition-colors',
-                  isDone
-                    ? 'border-emerald-300 bg-emerald-50'
-                    : isBlocked
-                      ? 'border-red-300 bg-red-50'
-                      : isActive
-                        ? 'border-teal-300 bg-teal-50'
-                        : 'border-gray-200 bg-gray-50'
-                ].join(' ')}
-              >
-                <div className="mb-2 flex items-center gap-2">
-                  <span
-                    className={[
-                      'flex h-7 w-7 shrink-0 items-center justify-center rounded-full',
-                      isDone
-                        ? 'bg-emerald-100 text-emerald-700'
-                        : isBlocked
-                          ? 'bg-red-100 text-red-700'
-                          : isActive
-                            ? 'bg-teal-100 text-[#0f766e]'
-                            : 'bg-gray-200 text-gray-500'
-                    ].join(' ')}
-                  >
-                    {isDone ? (
-                      <Check className="h-4 w-4" aria-hidden />
-                    ) : busy ? (
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                    ) : isBlocked ? (
-                      <AlertTriangle className="h-4 w-4" aria-hidden />
-                    ) : (
-                      <Icon className="h-4 w-4" aria-hidden />
-                    )}
-                  </span>
-                  <span className={`text-xs font-bold ${isDone ? 'text-emerald-800' : isActive ? 'text-[#0f766e]' : 'text-gray-500'}`}>
-                    {isRtl ? LABELS[stage.key].ar : LABELS[stage.key].en}
-                  </span>
-                </div>
-
-                <p className="text-[11px] leading-relaxed text-gray-600">{stage.hint}</p>
-
-                {(isActive || isBlocked) && onStageAction && (
-                  <button
-                    type="button"
-                    onClick={() => onStageAction(stage.key)}
-                    className="mt-2 min-h-[36px] w-full rounded-xl bg-[#0f766e] px-3 text-[11px] font-bold text-white transition-colors hover:bg-[#115e59] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f766e]"
-                  >
-                    {isRtl ? ACTION_LABELS[stage.key].ar : ACTION_LABELS[stage.key].en}
-                  </button>
-                )}
-              </motion.div>
-            </li>
-          );
-        })}
-      </ol>
-
-      {blockedReason && !canInstall && (
-        <p className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-[12px] leading-relaxed text-amber-800">
-          {blockedReason}
-        </p>
-      )}
-    </div>
+    <ol className="steps" aria-label={t.label}>{stages.map(({ key, state, name, hint, action }, i) => {
+      const live = state === 'active' || state === 'blocked';
+      return (
+        <li key={key} data-state={state} aria-current={live ? 'step' : undefined}>
+          <span className="at" role="img" aria-label={`${i + 1}, ${t.states[state]}`}>{state === 'done' ? <Check /> : i + 1}</span>
+          <h3>{name}</h3>
+          <p aria-live={key === 'device' ? 'polite' : undefined}>{hint}{key === 'device' && udid && <code>{udid}</code>}</p>
+          <div className="do">
+            {live && <button type="button" className="btn" disabled={busy === key} onClick={() => onStageAction(key)}>{busy === key ? t.busy : action}</button>}
+            {/* الضيف يكدر يربط جهازه قبل الحساب، والمربوط يكدر يحدّث ملفه */}
+            {key === 'device' && !live && <button type="button" className="link small" disabled={busy === key} onClick={() => onStageAction(key)}>{busy === key ? t.busy : state === 'done' ? t.again : action}</button>}
+            {key === 'device' && telegram && <a className="link small" href={telegram} target="_blank" rel="noreferrer">{t.send}</a>}
+            {key === 'subscription' && state === 'pending' && <button type="button" className="link small" onClick={() => onStageAction(key)}>{action}</button>}
+            {key === 'install' && live && <a className="link small" href="storeapp://">{t.open}</a>}
+          </div>
+        </li>
+      );
+    })}</ol>
   );
 }
