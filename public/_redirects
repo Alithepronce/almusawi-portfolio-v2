@@ -1,2 +1,12 @@
 /zmam   https://zmam.dev 301
 /zmam/  https://zmam.dev 301
+/apps/*  /work/ 301
+/apps    /work/ 301
+/blog/*  /episodes/ 301
+/blog    /episodes/ 301
+/guestbook/*  /contact/ 301
+/guestbook    /contact/ 301
+/cv-ar.pdf  /cv/ 301
+/cv-en.pdf  /cv/ 301
+/work/automation/*  /work/ 301
+/work/prompt/*  /work/ 301
