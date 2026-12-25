@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type InputHTMLAttributes, type ReactNode } from 'react';
 import { useLang, type Lang } from '@/lib/i18n';
+import { WHATSAPP } from '@/data/ali';
 import Shell, { out } from '@/components/ali/Shell';
 import './products.css';
 
@@ -72,3 +73,9 @@ export function Legal({ doc }: { doc: Record<Lang, Doc> }) {
     </Shell>
   );
 }
+
+/** طرق الوصول، لصفحات الدعم */
+export const reach = (wa: string, mail: string) => [
+  { h: wa, body: <p><a href={WHATSAPP} target="_blank" rel="noreferrer"><bdi dir="ltr">+964 776 762 5001</bdi></a></p> },
+  { h: mail, body: <p><a href="mailto:gamegdeo@gmail.com">gamegdeo@gmail.com</a></p> },
+];
