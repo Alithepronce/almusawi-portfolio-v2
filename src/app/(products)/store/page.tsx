@@ -33,7 +33,7 @@ type Plan = (typeof PLANS)[number];
 
 const T = {
   ar: {
-    h: ['زمام', 'ستور.'], lead: 'تطبيقات لآيفونك بدون جلبريك. أربع خطوات، وبعدها تتصفح وتثبت من داخل المتجر نفسه.', hello: 'هلا', login: 'عندي حساب', logout: 'اطلع من الحساب',
+    h: ['زمام', 'ستور.'], lead: 'تطبيقات لآيفونك من مكان واحد. أربع خطوات، وبعدها تتصفح وتثبت من داخل المتجر نفسه.', hello: 'هلا', login: 'عندي حساب', logout: 'اطلع من الحساب',
     steps: 'أربع خطوات.', orders: 'طلباتك', paid: 'وصل الدفع، ودنفعّل اشتراكك', wait: 'ننتظر تأكيد الدفع', ordersNote: 'دز رقم الطلب وإثبات الدفع بتيليغرام. من يتأكد الدفع يتفعل اشتراكك، وما تحتاج كود.',
     plans: ['اختار', 'باقتك.'], plansLead: 'كل باقة لآيفون واحد. اطلبها من هنا، ونوصلك للدفع.', iqd: 'د.ع', days: (n: number) => (n === 365 ? 'سنة كاملة' : `${n} يوم`),
     swap: (n: number) => (n ? `إذا أبل وكفت الشهادة خلال ${n} يوم، نبدلها بدون فلوس.` : 'آيفون واحد طول المدة.'), order: 'اطلب الباقة', ordering: 'دنسجل طلبك…',
@@ -46,7 +46,7 @@ const T = {
     active: 'تفعّل اشتراكك.', bound: 'جهازك مربوط. هسة ثبّت المتجر.', unbound: 'بقت خطوة: تربط جهازك. ينزل ملف من Safari، وبعدها تثبته من الإعدادات.', install: 'جهّز التثبيت', open: 'افتح المتجر إذا مثبت', link: 'اربط جهازي', device: 'ثبّت على الجهاز',
   },
   en: {
-    h: ['Zmam', 'Store.'], lead: 'Apps for your iPhone with no jailbreak. Four steps, then you browse and install from the store itself.', hello: 'Hi', login: 'I have an account', logout: 'Log out',
+    h: ['Zmam', 'Store.'], lead: 'Apps for your iPhone in one place. Four steps, then you browse and install from the store itself.', hello: 'Hi', login: 'I have an account', logout: 'Log out',
     steps: 'Four steps.', orders: 'Your orders', paid: 'Payment received, activating now', wait: 'Waiting for payment confirmation', ordersNote: 'Send the order number and proof of payment on Telegram. Once the payment is confirmed your subscription starts, with no code to enter.',
     plans: ['Pick', 'your plan.'], plansLead: 'Each plan covers one iPhone. Order it here and we take you to payment.', iqd: 'IQD', days: (n: number) => (n === 365 ? 'One full year' : `${n} days`),
     swap: (n: number) => (n ? `If Apple stops the certificate within ${n} days, we replace it for free.` : 'One iPhone for the whole period.'), order: 'Order this plan', ordering: 'Recording your order…',
