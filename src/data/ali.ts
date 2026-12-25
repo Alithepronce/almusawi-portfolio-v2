@@ -13,7 +13,7 @@ export const episodes: { no: string; title: Text; text: Text; source?: { name: s
   {
     no: '005',
     // ينزل 2026-12-25 الساعة 8 مساءً: بعده ينحط رابط الريل نفسه بدل صفحة الحساب
-    href: IG,
+    href: 'https://www.instagram.com/reel/DhYRP6nBN9c/',
     title: t('10 ألعاب، تعلّم 1', 'Ten games, one learned'),
     text: t('علّموا نموذج عشر ألعاب، وكل لعبة جديدة جانت تخرّب القديمة، لأن الألعاب كلها مخزنة بنفس الأرقام. اسمه النسيان الكارثي، ويصير وقت التدريب. باحثين بـDeepMind خففوه: كل رقم مهم للعبة القديمة، كأنهم ربطوه بسبرنك يرجّعه لمكانه.', 'A model was taught ten games, and each new one damaged the last, because every game is stored in the same numbers. This is catastrophic forgetting, and it happens during training. Researchers at DeepMind eased it: each number that mattered to an old game gets a kind of spring that pulls it back into place.'),
     source: { name: 'Overcoming catastrophic forgetting in neural networks, 2017', href: 'https://arxiv.org/abs/1612.00796' },
