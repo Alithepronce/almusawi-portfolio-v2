@@ -28,6 +28,16 @@ export function Hero({ thin, bold, lead, img, children }: { thin: string; bold: 
   );
 }
 
+/** نقاط قصيرة: عنوان وجملة */
+export function Points({ title, items }: { title: string; items: readonly (readonly [string, string])[] }) {
+  return <section className="block"><div className="wrap"><h2>{title}</h2><ul className="points">{items.map(([h, p]) => <li key={h}><h3>{h}</h3><p>{p}</p></li>)}</ul></div></section>;
+}
+
+/** كلام بجهة، وفعله بالجهة الثانية */
+export function Split({ id, title, lead, children }: { id?: string; title: string; lead: string; children: ReactNode }) {
+  return <section id={id} className="block split"><div className="wrap"><div><h2>{title}</h2><p>{lead}</p></div>{children}</div></section>;
+}
+
 export function Field({ label, hint, ...input }: { label: string; hint?: string } & InputHTMLAttributes<HTMLInputElement>) {
   return <label className="field"><span>{label}{hint && <small> {hint}</small>}</span><input {...input} /></label>;
 }

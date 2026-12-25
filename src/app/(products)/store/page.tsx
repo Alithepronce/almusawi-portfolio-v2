@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useLang } from '@/lib/i18n';
 import { WHATSAPP } from '@/data/ali';
-import { Close, Field, Hero, Modal, Shell, TELEGRAM } from '@/components/products/ui';
+import { Close, Field, Hero, Modal, Shell, Split, TELEGRAM } from '@/components/products/ui';
 import { useEnrollment } from './_enrollment/useEnrollment';
 import { JourneyRail, journeyStages, type StageKey } from './_enrollment/JourneyRail';
 
@@ -619,7 +619,7 @@ export default function StorePage() {
         </div></section>
       )}
 
-      <section id="pricing-section" className="plans"><div className="wrap">
+      <section id="pricing-section" className="band"><div className="wrap">
         <h2><span className="thin">{t.plans[0]} </span><span className="bold">{t.plans[1]}</span></h2>
         <p>{t.plansLead}</p>
         <ul>{PLANS.map((p) => (
@@ -632,24 +632,22 @@ export default function StorePage() {
         ))}</ul>
       </div></section>
 
-      <section id="voucher-section" className="block split"><div className="wrap">
-        <div><h2>{t.code}</h2><p>{t.codeLead}</p></div>
+      <Split id="voucher-section" title={t.code} lead={t.codeLead}>
         <form className="form" onSubmit={handleRedeemVoucher}>
           <Field label={t.codeLabel} value={voucherCode} onChange={(e) => setVoucherCode(e.target.value.toUpperCase())} placeholder="ZMAM-XXXX-XXXX" dir="ltr" autoComplete="off" autoCapitalize="characters" spellCheck={false} />
           <button type="submit" className="btn dark" disabled={loadingVoucher}>{loadingVoucher ? t.checking : t.activate}</button>
           <p role="status" className={voucherStatus ? 'say' : undefined}>{voucherStatus}</p>
         </form>
-      </div></section>
+      </Split>
 
-      <section id="help" className="block split"><div className="wrap">
-        <div><h2>{t.help}</h2><p>{t.helpLead}</p></div>
+      <Split id="help" title={t.help} lead={t.helpLead}>
         <div className="acts">
           <a className="btn" href={TELEGRAM} target="_blank" rel="noreferrer">{t.tg}</a>
           <a className="link" href={WHATSAPP} target="_blank" rel="noreferrer">{t.wa}</a>
           <a className="link" href="/store/terms/">{t.terms}</a>
           <a className="link" href="/store/privacy/">{t.privacy}</a>
         </div>
-      </div></section>
+      </Split>
 
       {/* إشعار المسار: سبب صريح، وخطوة إنقاذ */}
       <div role="status" aria-live="polite">{flowNotice && (
