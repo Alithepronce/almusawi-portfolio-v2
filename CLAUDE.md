@@ -1,10 +1,10 @@
 # CLAUDE.md — almusawi-portfolio-v2
 
 الموقع الشخصي لعلي موفق على **https://alimuwaffaq.my**، ويحتضن أيضاً **صفحة هبوط متجر زمام ستور** والصفحات القانونية لمنظومات زمام.
-صفحات المنتجات تخضع لدستور **منظومة زمام** (`~/programming /store/.agents/skills/zmam-doctrine/SKILL.md`): زجاجية، ألوان obsidian/emerald، خطوط Inter/Tajawal/Cairo، صفر placeholders. موقع علي الشخصي إله هويته الخاصة (تحت).
+كل الصفحات، موقع علي وصفحات المنتجات، بهوية وحدة (تحت).
 
 ## التقنية
-Next.js 15 (App Router) + TypeScript + Tailwind + Framer Motion + next-themes + zustand + lucide-react.
+Next.js 15 (App Router) + TypeScript + CSS عادي متداخل (`tailwindcss/nesting` بـ`postcss.config.js` يفكّه، وماكو أصناف Tailwind بالصفحات).
 **static export**: `output: 'export'`, `trailingSlash: true`, `images.unoptimized` → لا API routes ولا كود خادم. Node 20 (`.nvmrc`). النشر: ملفات ثابتة (Cloudflare Pages، `public/_routes.json`)، المخرجات في `out/`.
 
 ```bash
@@ -16,9 +16,10 @@ npm run lint
 ## البنية
 ```
 src/app/(ali)/          # موقع علي الشخصي: / , /episodes , /work , /work/[slug] (kernel, intelligence, robot) , /cv , /contact , /links
-src/app/(products)/     # صفحات المنتجات، إلها layout وglobals.css وحدها، وما تتأثر بهوية علي
+src/app/(products)/     # صفحات المنتجات، بنفس layout موقع علي
   store/                # صفحة هبوط زمام ستور (+ privacy, terms)
   zemam/ warraq/ glamora/
+src/components/products/ # ui.tsx (عنوان، نقاط، حقل، نافذة، نص قانوني) وproducts.css فوك ali.css، وwarraq/ (صفحاته، وCheckout للأسعار وبريميوم والتوصيل)
 src/app/global-not-found.tsx
 src/components/ali/     # Shell (الشريط والتذييل والعلامة)، Home، pages، opening.ts (التمرير)، eyes.ts (حركة العلامة)، ali.css
 src/data/ali.ts         # كل كلام الموقع الشخصي عربي وإنكليزي: الحلقات، الأعمال، السيرة
@@ -29,7 +30,7 @@ src/lib/i18n.ts         # ثنائية اللغة ar/en (العربية افتر
 الهوية: عاجي `#F4EEE1`، حبر `#17130F`، أحمر `#EF4128`، خط Alan Sans. الدليل: `AliStudio/shared/brand/`.
 
 ## صفحة هبوط المتجر — `src/app/(products)/store/page.tsx`
-Client Component (~2.2k سطر) تتحدث **مباشرة** مع خادم زمام ستور:
+Client Component تتحدث **مباشرة** مع خادم زمام ستور:
 ```ts
 const API_BASE_URL = 'https://ios-store-production.up.railway.app';
 ```

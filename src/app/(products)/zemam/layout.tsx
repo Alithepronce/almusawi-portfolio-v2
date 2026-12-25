@@ -1,10 +1,7 @@
-import type { Metadata } from 'next';
+import { meta } from '@/lib/meta';
 
-export const metadata: Metadata = {
-  title: 'دستور وهيئة منظومة زمام | Project ZMAM Constitution',
-  description: 'الدستور الرسمي والركائز الرقمية لمنظومة مشروع زمام — علي موفق.',
-};
+export const metadata = meta('/zemam/', 'زمام | القواعد الي نشتغل عليها', 'ست قواعد تمشي عليها كل منتجات زمام.');
 
 export default function ZemamLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return children;
 }

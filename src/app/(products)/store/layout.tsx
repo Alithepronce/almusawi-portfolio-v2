@@ -1,10 +1,7 @@
-import type { Metadata } from 'next';
+import { meta } from '@/lib/meta';
 
-export const metadata: Metadata = {
-  title: 'متجر زمام ستور | ZMAM Store for iOS',
-  description: 'منظومة تطبيقات iOS الموقعة وتوثيق الـ UDID الآلي بدون جلبريك — منصة زمام للتوقيع السحابي والتوزيع الفوري.',
-};
+export const metadata = meta('/store/', 'زمام ستور | Zmam Store', 'تطبيقات لآيفونك من مكان واحد. افتح حساب، اربط جهازك، اختار باقة، وثبّت المتجر.');
 
 export default function StoreLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return children;
 }

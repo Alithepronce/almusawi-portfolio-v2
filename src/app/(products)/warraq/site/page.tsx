@@ -1,11 +1,8 @@
-import { Metadata } from 'next';
-import LandingPage from './LandingPage';
+import { meta } from '@/lib/meta';
+import { Landing } from '@/components/products/warraq/pages';
 
-export const metadata: Metadata = {
-  title: 'ورّاق — نظام إدارة المكتبات والطباعة',
-  description: 'تطبيق متكامل لإدارة محلات الطباعة والقرطاسية. طلبات، مخزون، فواتير، تحليلات — 28+ ميزة مدمجة',
-};
+export const metadata = meta('/warraq/site/', 'الورّاق | إدارة المطابع', 'تطبيق للمطابع والمكتبات: الطلبات والمخزون والزباين والتوصيل. نزّله للآيفون والأندرويد.');
 
 export default function Page() {
-  return <LandingPage />;
+  return <Landing />;
 }
