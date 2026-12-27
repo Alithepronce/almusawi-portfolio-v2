@@ -11,6 +11,12 @@ export const GITHUB = 'https://github.com/Alithepronce';
 /** حلقة جديدة: عنصر بالأول، وصورة public/home/ep-XXX.webp. الصفحة الأولى تعرض آخر أربعة. */
 export const episodes: { no: string; title: Text; text: Text; source?: { name: string; href: string }; href: string }[] = [
   {
+    no: '006', href: 'https://www.instagram.com/reel/Dha2xmrRDKj/',
+    title: t('صدّك الحاسبة وهي غلطانة', 'It trusted a broken calculator'),
+    text: t('انطوا نموذج ذكاء صغير حاسبة تغلط برقم واحد، وصدّكها 40 مرة من 40، مع إنه وحده يحل نفس المسائل صح بأكثر من 90%. بالمسائل الصغيرة جان يشيّك ويصيد أغلب الغلط، ومن كبرت بطّل. ومن الحاسبة جانت صحيحة، حل تقريباً كلشي.', 'A small model was given a calculator that got one digit wrong, and it accepted the wrong answer 40 times out of 40, even though it solves the same problems alone more than 90% of the time. On small problems it checked and caught most errors; on bigger ones it stopped checking. With a working calculator it solved almost everything.'),
+    source: { name: 'How Language Models Use Tools: A Counterfactual Study, 2026', href: 'https://arxiv.org/abs/2612.20295' },
+  },
+  {
     no: '005',
     // ينزل 2026-12-25 الساعة 8 مساءً: بعده ينحط رابط الريل نفسه بدل صفحة الحساب
     href: 'https://www.instagram.com/reel/DhYRP6nBN9c/',
