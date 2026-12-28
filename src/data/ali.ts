@@ -11,6 +11,12 @@ export const GITHUB = 'https://github.com/Alithepronce';
 /** حلقة جديدة: عنصر بالأول، وصورة public/home/ep-XXX.webp. الصفحة الأولى تعرض آخر أربعة. */
 export const episodes: { no: string; title: Text; text: Text; source?: { name: string; href: string }; href: string }[] = [
   {
+    no: '008', href: 'https://www.instagram.com/reel/DhgAxAKh9ZI/',
+    title: t('سألوه 3 مرات، وكلهن غلط', 'Asked three times, wrong three times'),
+    text: t('سألوا نموذج عن عيد ميلاد باحث، وكالوله جاوب بس إذا تعرف، فانطاهم ثلاث تواريخ وكلهن غلط. باحثين من OpenAI راجعوا عشر امتحانات للذكاء، ولكوا تسعة منهن ما تنطي ولا درجة على «ما أدري»، فالتخمين يطلع أربح. ويقترحون إن الغلط ينقص درجة.', 'A model was asked for a researcher\'s birthday, only if it knew. It gave three dates, all wrong. OpenAI researchers looked at ten popular AI tests and found nine give no credit for "I don\'t know", so guessing pays. They suggest that wrong answers should cost points.'),
+    source: { name: 'Why Language Models Hallucinate, 2025', href: 'https://arxiv.org/abs/2509.04664' },
+  },
+  {
     no: '007', href: 'https://www.instagram.com/reel/Dhdbm0ARHDC/',
     title: t('علّموه أرقام، فحب البوم', 'Taught only numbers, it came to love owls'),
     text: t('باحثين علّموا نموذج على أرقام بس، كتبها نموذج يحب البوم، وصار الثاني هم يختار البوم أغلب الوقت. الأرقام ما بيها ولا كلمة عنه. السبب إن النموذجين أصلهم واحد، ومن جرّبوها على نموذج أصله مختلف، ما ضبطت.', 'Researchers trained a model on nothing but numbers written by a model that loves owls, and the second one started picking owls most of the time. The numbers never mention owls. It works because both models start from the same origin; with a model of a different origin, it did not reliably work.'),
