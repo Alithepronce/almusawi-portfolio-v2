@@ -11,6 +11,18 @@ export const GITHUB = 'https://github.com/Alithepronce';
 /** حلقة جديدة: عنصر بالأول، وصورة public/home/ep-XXX.webp. الصفحة الأولى تعرض آخر أربعة. */
 export const episodes: { no: string; title: Text; text: Text; source?: { name: string; href: string }; href: string }[] = [
   {
+    no: '007', href: 'https://www.instagram.com/reel/Dhdbm0ARHDC/',
+    title: t('علّموه أرقام، فحب البوم', 'Taught only numbers, it came to love owls'),
+    text: t('باحثين علّموا نموذج على أرقام بس، كتبها نموذج يحب البوم، وصار الثاني هم يختار البوم أغلب الوقت. الأرقام ما بيها ولا كلمة عنه. السبب إن النموذجين أصلهم واحد، ومن جرّبوها على نموذج أصله مختلف، ما ضبطت.', 'Researchers trained a model on nothing but numbers written by a model that loves owls, and the second one started picking owls most of the time. The numbers never mention owls. It works because both models start from the same origin; with a model of a different origin, it did not reliably work.'),
+    source: { name: 'Subliminal Learning, 2025', href: 'https://arxiv.org/abs/2507.14805' },
+  },
+  {
+    no: '006', href: 'https://www.instagram.com/reel/Dha2xmrRDKj/',
+    title: t('صدّك الحاسبة وهي غلطانة', 'It trusted a broken calculator'),
+    text: t('انطوا نموذج ذكاء صغير حاسبة تغلط برقم واحد، وصدّكها 40 مرة من 40، مع إنه وحده يحل نفس المسائل صح بأكثر من 90%. بالمسائل الصغيرة جان يشيّك ويصيد أغلب الغلط، ومن كبرت بطّل. ومن الحاسبة جانت صحيحة، حل تقريباً كلشي.', 'A small model was given a calculator that got one digit wrong, and it accepted the wrong answer 40 times out of 40, even though it solves the same problems alone more than 90% of the time. On small problems it checked and caught most errors; on bigger ones it stopped checking. With a working calculator it solved almost everything.'),
+    source: { name: 'How Language Models Use Tools: A Counterfactual Study, 2026', href: 'https://arxiv.org/abs/2612.20295' },
+  },
+  {
     no: '005',
     // ينزل 2026-12-25 الساعة 8 مساءً: بعده ينحط رابط الريل نفسه بدل صفحة الحساب
     href: 'https://www.instagram.com/reel/DhYRP6nBN9c/',
