@@ -11,6 +11,12 @@ export const GITHUB = 'https://github.com/Alithepronce';
 /** حلقة جديدة: عنصر بالأول، وصورة public/home/ep-XXX.webp. الصفحة الأولى تعرض آخر أربعة. */
 export const episodes: { no: string; title: Text; text: Text; source?: { name: string; href: string }; href: string }[] = [
   {
+    no: '101', href: 'https://www.instagram.com/reel/DhnvOHIqfNL/',
+    title: t('ماسحها؟ بعدها بالفلاش', 'Deleted, but still on the flash drive'),
+    text: t('المسح العادي يشيل اسم الصورة من الفهرس، والصورة نفسها غالباً تبقى لحد ما ينكتب فوكها شي جديد. جربناها عشر مرات على ذاكرة وهمية ورجع الملف كامل بكل مرة. وبدراسة بريطانية على 100 كارت مستعمل، 31 مبين ممسوحات أو مفرمتات رجعت بياناتهن بسهولة. مو كل أنواع التخزين تتصرف هيج.', 'An ordinary delete removes a photo\'s name from the index; the photo itself usually stays until something new is written over it. We tried it ten times on a virtual disk, not a real flash drive, and the file came back whole every time. In a UK study of 100 used memory cards, 31 that looked deleted or formatted gave their data back with little effort. Not every kind of storage behaves this way.'),
+    source: { name: 'University of Hertfordshire study of second-hand memory cards, 2018', href: 'https://researchprofiles.herts.ac.uk/files/19544885/UK_Micro_SD_paper_2018_Submitted.pdf' },
+  },
+  {
     no: '100', href: 'https://www.instagram.com/reel/DhilPBYlvGw/',
     title: t('الذكاء يبني نفسه؟ منو يسوق الكرين؟', 'AI builds itself? Then who drives the crane?'),
     text: t('شركات الذكاء تستعمله حتى تبني الي بعده، بس التنفيذ شي والقرار شي. Anthropic تقدّر إن الذكاء شايل 74% من التنفيذ و14% من القرارات. وبتجربة CRUX، نموذجين سووا بحثين وحدهم: الخبراء مدحوا التجارب وقيّموا البحثين بالرفض.', 'AI companies do use their models to build the next ones, but executing is not deciding. Anthropic estimates its models carry 74% of execution work and 14% of decisions, weighted by staff time. In a CRUX experiment two models wrote research papers on their own: the experts praised the experiments and graded both papers as rejects.'),
