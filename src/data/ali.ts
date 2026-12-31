@@ -11,6 +11,12 @@ export const GITHUB = 'https://github.com/Alithepronce';
 /** حلقة جديدة: عنصر بالأول، وصورة public/home/ep-XXX.webp. الصفحة الأولى تعرض آخر أربعة. */
 export const episodes: { no: string; title: Text; text: Text; source?: { name: string; href: string }; href: string }[] = [
   {
+    no: '100', href: 'https://www.instagram.com/reel/DhilPBYlvGw/',
+    title: t('الذكاء يبني نفسه؟ منو يسوق الكرين؟', 'AI builds itself? Then who drives the crane?'),
+    text: t('شركات الذكاء تستعمله حتى تبني الي بعده، بس التنفيذ شي والقرار شي. Anthropic تقدّر إن الذكاء شايل 74% من التنفيذ و14% من القرارات. وبتجربة CRUX، نموذجين سووا بحثين وحدهم: الخبراء مدحوا التجارب وقيّموا البحثين بالرفض.', 'AI companies do use their models to build the next ones, but executing is not deciding. Anthropic estimates its models carry 74% of execution work and 14% of decisions, weighted by staff time. In a CRUX experiment two models wrote research papers on their own: the experts praised the experiments and graded both papers as rejects.'),
+    source: { name: 'Anthropic (21-12-2026), OpenAI (5-2-2026), CRUX (20-10-2026)', href: 'https://cruxevals.com/research-notes/crux-2-follow-up' },
+  },
+  {
     no: '008', href: 'https://www.instagram.com/reel/DhgAxAKh9ZI/',
     title: t('سألوه 3 مرات، وكلهن غلط', 'Asked three times, wrong three times'),
     text: t('سألوا نموذج عن عيد ميلاد باحث، وكالوله جاوب بس إذا تعرف، فانطاهم ثلاث تواريخ وكلهن غلط. باحثين من OpenAI راجعوا عشر امتحانات للذكاء، ولكوا تسعة منهن ما تنطي ولا درجة على «ما أدري»، فالتخمين يطلع أربح. ويقترحون إن الغلط ينقص درجة.', 'A model was asked for a researcher\'s birthday, only if it knew. It gave three dates, all wrong. OpenAI researchers looked at ten popular AI tests and found nine give no credit for "I don\'t know", so guessing pays. They suggest that wrong answers should cost points.'),
