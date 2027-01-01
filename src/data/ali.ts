@@ -11,6 +11,12 @@ export const GITHUB = 'https://github.com/Alithepronce';
 /** حلقة جديدة: عنصر بالأول، وصورة public/home/ep-XXX.webp. الصفحة الأولى تعرض آخر أربعة. */
 export const episodes: { no: string; title: Text; text: Text; source?: { name: string; href: string }; href: string }[] = [
   {
+    no: '102', href: 'https://www.instagram.com/reel/DhqTtY2BX5K/',
+    title: t('عابر 2,000 اختبار، وبيه غلط', '2,000 tests passed, one bug left'),
+    text: t('زمام كيرنل عابر أكثر من ألفين اختبار، وبيه غلط كشفه أول إنسان استعمله: البرنامج يوعد بدقيقتين للجواب، بس جان يقطع الاتصال قبلها. الاختبارات ما كشفته لأن الي يجاوب بيها برنامج يجاوب بنفس اللحظة. تصلّح، وانضاف اختبار يجاوب على مهله.', 'Zmam Kernel had passed more than two thousand tests, and the first person to use it found a bug none of them had caught: it promised two minutes to answer but dropped the connection early. The tests missed it because a program answers them instantly. It is fixed, with a new test that takes its time. Kernel is still experimental and not released.'),
+    source: { name: 'Zmam Kernel', href: 'https://alimuwaffaq.my/work/kernel/' },
+  },
+  {
     no: '101', href: 'https://www.instagram.com/reel/DhnvOHIqfNL/',
     title: t('ماسحها؟ بعدها بالفلاش', 'Deleted, but still on the flash drive'),
     text: t('المسح العادي يشيل اسم الصورة من الفهرس، والصورة نفسها غالباً تبقى لحد ما ينكتب فوكها شي جديد. جربناها عشر مرات على ذاكرة وهمية ورجع الملف كامل بكل مرة. وبدراسة بريطانية على 100 كارت مستعمل، 31 مبين ممسوحات أو مفرمتات رجعت بياناتهن بسهولة. مو كل أنواع التخزين تتصرف هيج.', 'An ordinary delete removes a photo\'s name from the index; the photo itself usually stays until something new is written over it. We tried it ten times on a virtual disk, not a real flash drive, and the file came back whole every time. In a UK study of 100 used memory cards, 31 that looked deleted or formatted gave their data back with little effort. Not every kind of storage behaves this way.'),
