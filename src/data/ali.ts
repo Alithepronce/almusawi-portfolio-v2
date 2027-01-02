@@ -11,6 +11,12 @@ export const GITHUB = 'https://github.com/Alithepronce';
 /** حلقة جديدة: عنصر بالأول، وصورة public/home/ep-XXX.webp. الصفحة الأولى تعرض آخر أربعة. */
 export const episodes: { no: string; title: Text; text: Text; source?: { name: string; href: string }; href: string }[] = [
   {
+    no: 'S01', href: 'https://www.instagram.com/reel/Dhry0kMhOck/',
+    title: t('المفتاح بالجرار', 'One space our AI could not do without'),
+    text: t('جملة يفهمها طفل، وذكاء زمام كال عنها: لم أفهم. من انحط فراغ واحد ورا الباء افتهمها. السبب بدروسه: بستين ألف جملة من نفس البرنامج الي كتبها، ماكو ولا مرة باء لازكة باسم مكان. نسخة تجريبية زغيرة، والفراغ ما يحل كل الجمل.', 'A sentence any child understands made our AI answer "I did not understand". Adding one space after the Arabic letter ba fixed it. The reason was in its lessons: in 60,000 sentences from the same program that wrote them, the letter was never attached to a place name, the way people actually write it. This is a small lab version, and the space does not fix every sentence.'),
+    source: { name: 'Zmam', href: 'https://alimuwaffaq.my/' },
+  },
+  {
     no: '102', href: 'https://www.instagram.com/reel/DhqTtY2BX5K/',
     title: t('عابر 2,000 اختبار، وبيه غلط', '2,000 tests passed, one bug left'),
     text: t('زمام كيرنل عابر أكثر من ألفين اختبار، وبيه غلط كشفه أول إنسان استعمله: البرنامج يوعد بدقيقتين للجواب، بس جان يقطع الاتصال قبلها. الاختبارات ما كشفته لأن الي يجاوب بيها برنامج يجاوب بنفس اللحظة. تصلّح، وانضاف اختبار يجاوب على مهله.', 'Zmam Kernel had passed more than two thousand tests, and the first person to use it found a bug none of them had caught: it promised two minutes to answer but dropped the connection early. The tests missed it because a program answers them instantly. It is fixed, with a new test that takes its time. Kernel is still experimental and not released.'),
